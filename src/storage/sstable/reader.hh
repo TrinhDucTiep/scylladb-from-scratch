@@ -5,6 +5,7 @@
 #include <vector>
 #include <optional>
 #include <cstdint>
+#include <functional>
 #include "../cell.hh"
 
 namespace scylla {
