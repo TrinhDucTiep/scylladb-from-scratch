@@ -1,0 +1,6 @@
+#pragma once
+
+#define SCYLLA_VERSION "0.1.0"
+#define SCYLLA_VERSION_MAJOR 0
+#define SCYLLA_VERSION_MINOR 1
+#define SCYLLA_VERSION_PATCH 0

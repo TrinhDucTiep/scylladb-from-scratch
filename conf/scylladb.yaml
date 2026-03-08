@@ -1,0 +1,5 @@
+# ScyllaDB From Scratch Configuration
+
+listen_address: "127.0.0.1"
+cql_port: 9042
+data_directory: "./data"
