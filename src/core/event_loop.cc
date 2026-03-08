@@ -94,8 +94,16 @@ std::chrono::milliseconds EventLoop::time_until_next_timer() const {
         return std::chrono::milliseconds(0); // timer is ready
     }
 
-    auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(next - now);
-    return duration;
+    // Calculate remaining time, rounding up to ensure we don't wake up early
+    auto duration = next - now;
+    auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(duration);
+
+    // If there's any remaining microseconds, ensure we wait at least the rounded up value
+    if (duration > std::chrono::milliseconds(ms.count())) {
+        ms = std::chrono::milliseconds(ms.count() + 1);
+    }
+
+    return ms;
 }
 
 size_t EventLoop::pending_tasks() const {
